@@ -1,0 +1,27 @@
+[
+  {
+    "title": "All three",
+    "file": "/examples/All three.jpg",
+    "description": "Rubiks, Coins and wallet"
+  },
+  {
+    "title": "coins",
+    "file": "/examples/coins.jpg",
+    "description": "coins"
+  },
+  {
+    "title": "coins2",
+    "file": "/examples/coins2.jpg",
+    "description": "coins2"
+  },
+  {
+    "title": "Rubiks",
+    "file": "/examples/Rubiks.jpg",
+    "description": "Rubiks"
+  },
+  {
+    "title": "wallet",
+    "file": "/examples/wallet.jpg",
+    "description": "wallet"
+  }
+]
