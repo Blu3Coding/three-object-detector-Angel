@@ -1,0 +1,40 @@
+[
+  {
+    "id": "rubiks",
+    "title": "rubiks",
+    "file": "/models/rubiks.onnx",
+    "size": 320,
+    "labels": [
+      "Rubiks"
+    ]
+  },
+  {
+    "id": "wallet",
+    "title": "wallet",
+    "file": "/models/wallet.onnx",
+    "size": 320,
+    "labels": [
+      "Wallet"
+    ]
+  },
+  {
+    "id": "coins",
+    "title": "Coins",
+    "file": "/models/coins.onnx",
+    "size": 320,
+    "labels": [
+      "Coins"
+    ]
+  },
+  {
+    "id": "indoor",
+    "title": "Fallback All Dectections, If coins Doesnt work",
+    "file": "/models/indoor.onnx",
+    "size": 320,
+    "labels": [
+      "Rubiks",
+      "Coins",
+      "Wallet"
+    ]
+  }
+]
