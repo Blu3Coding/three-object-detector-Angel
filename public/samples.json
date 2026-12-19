@@ -1,33 +1,5 @@
 [
-<<<<<<< HEAD
-  {
-    "title": "All three",
-    "file": "/examples/all three.jpg",
-    "description": "Rubiks, Coins and wallet"
-  },
-  {
-    "title": "coins",
-    "file": "/examples/coins.jpg",
-    "description": "coins"
-  },
-  {
-    "title": "coins2",
-    "file": "/examples/coins2.jpg",
-    "description": "coins2"
-  },
-  {
-    "title": "Rubiks",
-    "file": "/examples/Rubiks.jpg",
-    "description": "Rubiks"
-  },
-  {
-    "title": "wallet",
-    "file": "/examples/wallet.jpg",
-    "description": "wallet"
-  }
-=======
   { "title": "coins", "file": "/examples/coins.jpg", "description": "coins" },
   { "title": "Rubiks", "file": "/examples/Rubiks.jpg", "description": "Rubiks" },
   { "title": "wallet", "file": "/examples/wallet.jpg", "description": "wallet" }
->>>>>>> 3cae57e (Initial commit)
 ]
