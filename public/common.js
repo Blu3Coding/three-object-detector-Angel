@@ -23,11 +23,11 @@ async function boot(page) {
   try { me = (await api("auth/me")).user; }
   catch (e) {
     if (e.status === 401) { location.replace("/login.html?next=" + encodeURIComponent(location.pathname + location.search)); return null; }
-    $("top").innerHTML = '<div class="mast"><span class="mark" aria-hidden="true">▣</span><span>Computer vision lab</span></div>';
+    $("top").innerHTML = '<div class="mast"><span class="mark" aria-hidden="true">▣</span><span>Object Detection Lab</span></div>';
     document.querySelector("main").insertAdjacentHTML("afterbegin", '<p class="banner error">' + esc(e.message) + "</p>");
     return null;
   }
-  $("top").innerHTML = '<div class="mast"><span class="mark" aria-hidden="true">▣</span><span class="brand">Computer vision lab</span><nav class="nav" aria-label="Main">' +
+  $("top").innerHTML = '<div class="mast"><span class="mark" aria-hidden="true">▣</span><span class="brand">Object Detection Lab</span><nav class="nav" aria-label="Main">' +
     NAV.filter(n => n[1] !== "admin" || me.role === "admin").map(n => `<a href="/${n[0]}"${n[1] === page ? ' aria-current="page"' : ""}>${n[2]}</a>`).join("") +
     `</nav><span class="who"><span>${esc(me.name)} (${me.role})</span><button type="button" class="btn" id="logout">Log out</button></span></div>`;
   $("logout").onclick = async () => { try { await api("auth/logout", { method: "POST", body: {} }); } finally { location.href = "/login.html"; } };
