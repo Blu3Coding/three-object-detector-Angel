@@ -1,0 +1,5 @@
+[
+  { "title": "coins", "file": "/examples/coins.jpg", "description": "coins" },
+  { "title": "Rubiks", "file": "/examples/Rubiks.jpg", "description": "Rubiks" },
+  { "title": "wallet", "file": "/examples/wallet.jpg", "description": "wallet" }
+]

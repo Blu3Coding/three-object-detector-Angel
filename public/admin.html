@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10392f"><link rel="icon" href="data:,">
+  <title>User management · Photo detector</title><link rel="stylesheet" href="/style.css">
+  <script defer src="/common.js"></script><script defer src="/admin.js"></script>
+</head>
+<body>
+  <header id="top"></header>
+  <main>
+    <h1>User management</h1>
+    <div id="admin-msg"></div>
+    <div id="admin-body" hidden>
+      <p class="intro">Administrators can change roles and delete accounts. Deleting an account also deletes its detections and feedback.</p>
+      <div class="scroll"><table class="grid"><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Registered</th><th></th></tr></thead><tbody id="users"></tbody></table></div>
+      <h2 class="sec">Incorrect-detection feedback (all users)</h2>
+      <div class="scroll"><table class="grid"><thead><tr><th>When</th><th>User</th><th>Type</th><th>Note</th><th>Record</th></tr></thead><tbody id="fbs"></tbody></table></div>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,133 @@
+[
+  {
+    "id": "rubiks",
+    "code": "M1",
+    "title": "rubiks",
+    "file": "/models/rubiks.onnx",
+    "size": 320,
+    "labels": [
+      "Rubiks"
+    ],
+    "info": {
+      "detector": "Ultralytics YOLO11, exported to ONNX, 320 x 320 input, runs in the browser (ONNX Runtime Web).",
+      "purpose": "Finds a Rubik's cube in a photo or live camera view and draws a box with a confidence score, so the user can confirm the cube is present and where it is.",
+      "dataset": "Roboflow Universe \"rubiks\" by rubiks (rubiks-nbwih), CC BY 4.0. The project holds 616 images in 8 versions with 4 source classes (corner, b, rubiks, rubiks_boundary); this model uses the single class Rubiks (ID 0). Held-out test split: 21 images, 4 labeled cubes and 17 images without a cube. The test images include photos taken by the author with a POCO F8 Pro phone.",
+      "limitations": "Small coin-like objects on a red floor were wrongly boxed as Rubiks at 0.3 to 0.5 confidence (4 false detections in the test set), so keep the threshold at about 60 to 75% (best F1 0.84 at 0.756). One cube photographed on a desk mat was missed. The test set has only 4 labeled cubes, so the scores are rough, and small or distant cubes lose detail at the 320 x 320 input."
+    },
+    "metrics": {
+      "precision": 0.974,
+      "recall": 0.75,
+      "f1": 0.847,
+      "map50": 0.804,
+      "map5095": 0.606,
+      "testImages": 21,
+      "checkpoint": "runs/rubiks/weights/best.pt",
+      "note": "F1 = 2PR/(P+R) from the reported P and R.",
+      "split": "test (21 images, 4 labeled objects)",
+      "conf": "val default 0.001; P, R at the best-F1 confidence; confusion matrix at 0.25",
+      "iou": "NMS 0.7 (default); mAP50 matches at IoU 0.50, mAP50-95 averages 0.50 to 0.95",
+      "averaging": "One class, so the class value equals the all-class value. Decimals (0 to 1).",
+      "evalCommand": "python training/lab.py evaluate --weights runs/rubiks/weights/best.pt --data data-rubiks/data.yaml --split test",
+      "confusionMatrix": "/evaluation/m1-confusion.png"
+    }
+  },
+  {
+    "id": "wallet",
+    "code": "M2",
+    "title": "wallet",
+    "file": "/models/wallet.onnx",
+    "size": 320,
+    "labels": [
+      "Wallet"
+    ],
+    "info": {
+      "detector": "Ultralytics YOLO11, exported to ONNX, 320 x 320 input, runs in the browser (ONNX Runtime Web).",
+      "purpose": "Finds a wallet in a photo or live camera view and draws a box with a confidence score, so the user can check whether a wallet is in the scene and where.",
+      "dataset": "Roboflow Universe \"Wallet\" v1 (2022-11-01 8:25pm) by Senior Project (wallet-wzxlo), Public Domain. 1,096 images; source split train 926 / valid 111 / test 59; no augmentation; auto-orient and fit in 640 x 640 with black edges; class Wallet (ID 0). Held-out test split used here: 21 images, 4 labeled wallets and 17 images without a wallet. The test images include photos taken by the author with a POCO F8 Pro phone.",
+      "limitations": "This is the weakest model: it found 1 of 4 test wallets (recall 0.25). Its scores are low, so recall falls to zero above about 0.3 confidence and the best F1 (0.38) is at 0.208. Use a low threshold of about 10 to 20%, which also adds wrong boxes. A dark leather wallet on a keyboard mat was among the harder test photos. With only 4 labeled test wallets, one extra hit or miss changes the scores a lot."
+    },
+    "metrics": {
+      "precision": 0.799,
+      "recall": 0.25,
+      "f1": 0.381,
+      "map50": 0.429,
+      "map5095": 0.34,
+      "testImages": 21,
+      "checkpoint": "runs/wallet/weights/best.pt",
+      "note": "F1 = 2PR/(P+R) from the reported P and R.",
+      "split": "test (21 images, 4 labeled objects)",
+      "conf": "val default 0.001; P, R at the best-F1 confidence; confusion matrix at 0.25",
+      "iou": "NMS 0.7 (default); mAP50 matches at IoU 0.50, mAP50-95 averages 0.50 to 0.95",
+      "averaging": "One class, so the class value equals the all-class value. Decimals (0 to 1).",
+      "evalCommand": "python training/lab.py evaluate --weights runs/wallet/weights/best.pt --data data-wallet/data.yaml --split test",
+      "confusionMatrix": "/evaluation/m2-confusion.png"
+    }
+  },
+  {
+    "id": "coins",
+    "code": "M3",
+    "title": "Coins",
+    "file": "/models/coins.onnx",
+    "size": 320,
+    "labels": [
+      "Coins"
+    ],
+    "info": {
+      "detector": "Ultralytics YOLO11, exported to ONNX, 320 x 320 input, runs in the browser (ONNX Runtime Web).",
+      "purpose": "Finds coins in a photo or live camera view, draws a box on each, and counts them, so the user can see how many coins are visible.",
+      "dataset": "Roboflow Universe \"Philippine coins\" v4 (2024-05-07 10:21pm) by Coin Counting (philippine-coins), CC BY 4.0. 133 source images; the v4 export has 219 images (train 129 / valid 50 / test 40), where the 129 training images are 3x augmented copies (flip, crop, shear, hue, brightness, mosaic) of 43 originals. Preprocessing: auto-orient, stretch to 640 x 640, adaptive contrast. Class s-coins, named Coins (ID 0) here. Held-out test split used here: 21 images, 13 labeled coins and 8 images without a coin. The test images include photos taken by the author with a POCO F8 Pro phone.",
+      "limitations": "It almost never gives false alarms (precision 0.99) but misses most coins: 4 of 13 were found, and recall stays below 0.46 even at the lowest threshold, so lowering the slider will not fix it. Small coins on a large floor area are missed most, because they cover only a few pixels at 320 x 320. The count is therefore usually lower than the real number. It detects one class, so it does not tell denominations apart, and it was trained on Philippine coins."
+    },
+    "metrics": {
+      "precision": 0.99,
+      "recall": 0.385,
+      "f1": 0.554,
+      "map50": 0.493,
+      "map5095": 0.378,
+      "testImages": 21,
+      "checkpoint": "runs/coins/weights/best.pt",
+      "note": "F1 = 2PR/(P+R) from the reported P and R.",
+      "split": "test (21 images, 13 labeled objects)",
+      "conf": "val default 0.001; P, R at the best-F1 confidence; confusion matrix at 0.25",
+      "iou": "NMS 0.7 (default); mAP50 matches at IoU 0.50, mAP50-95 averages 0.50 to 0.95",
+      "averaging": "One class, so the class value equals the all-class value. Decimals (0 to 1).",
+      "evalCommand": "python training/lab.py evaluate --weights runs/coins/weights/best.pt --data data-coins/data.yaml --split test",
+      "confusionMatrix": "/evaluation/m3-confusion.png"
+    }
+  },
+  {
+    "id": "indoor",
+    "code": "Fallback",
+    "fallback": true,
+    "title": "Fallback: all three classes (use if Coins does not work)",
+    "file": "/models/indoor.onnx",
+    "size": 320,
+    "labels": [
+      "Rubiks",
+      "Coins",
+      "Wallet"
+    ],
+    "info": {
+      "detector": "Ultralytics YOLO11, exported to ONNX, 320 x 320 input, runs in the browser (ONNX Runtime Web).",
+      "purpose": "Optional combined detector kept as a backup. It finds Rubiks, Coins and Wallet with one model. It is not one of the three graded models.",
+      "dataset": "Combined dataset built from the three sources above. Photos (train / val / test): 1,544 / 207 / 14. Labeled boxes: Rubiks 549 / 53 / 4, Coins 700 / 101 / 6, Wallet 1,060 / 135 / 4. Class IDs: 0 Rubiks, 1 Coins, 2 Wallet.",
+      "limitations": "Class order is Rubiks, Coins, Wallet, which differs from the single-class models. On its 14-image test split (checkpoint runs/indoor2/weights/best.pt) it scored precision 0.716, recall 0.663, mAP@0.50 0.744, mAP@0.50-0.95 0.572; Wallet was the weakest class (mAP@0.50 0.408)."
+    },
+    "metrics": {
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "map50": null,
+      "map5095": null,
+      "testImages": null,
+      "checkpoint": "",
+      "note": "",
+      "split": "test",
+      "conf": null,
+      "iou": null,
+      "averaging": "",
+      "evalCommand": "",
+      "confusionMatrix": ""
+    }
+  }
+]

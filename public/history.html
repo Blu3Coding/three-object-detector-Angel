@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10392f"><link rel="icon" href="data:,">
+  <title>Detection history · Photo detector</title><link rel="stylesheet" href="/style.css">
+  <script defer src="/common.js"></script><script defer src="/history.js"></script>
+</head>
+<body>
+  <header id="top"></header>
+  <main>
+    <h1>Detection history</h1>
+    <p class="intro" id="intro">Saved runs. Search, filter, reopen a record, report a problem or export a report.</p>
+    <div class="filters">
+      <div><label for="q">Search</label><input class="in" id="q" type="search" placeholder="File, model or class"></div>
+      <div><label for="f-model">Model</label><select class="in" id="f-model"><option value="">All models</option></select></div>
+      <div><label for="f-class">Class</label><select class="in" id="f-class"><option value="">All classes</option></select></div>
+      <div><label for="f-from">From</label><input class="in" id="f-from" type="date"></div>
+      <div><label for="f-to">To</label><input class="in" id="f-to" type="date"></div>
+      <div><button type="button" class="btn" id="clear">Clear filters</button></div>
+      <div id="all-wrap" hidden><label><input type="checkbox" id="all-users"> All users</label></div>
+    </div>
+    <div class="row noprint" style="margin:0 0 12px"><span id="shown" class="note"></span><button type="button" class="btn" id="csv">Export CSV</button><button type="button" class="btn" id="print">Print / save as PDF</button></div>
+    <div class="print-only"><p id="print-head"></p></div>
+    <div class="scroll"><table class="grid"><thead><tr><th>Date</th><th>Time</th><th>Model</th><th>Source</th><th>Classes and counts</th><th>Objects</th><th>Threshold</th><th>Inference</th><th id="th-owner" hidden>User</th><th class="noprint"></th></tr></thead><tbody id="rows"></tbody></table></div>
+    <dialog class="dlg" id="dlg"><h2 id="d-title">Record</h2><canvas id="d-canvas" aria-label="Saved detection"></canvas><p class="note" id="d-nopic" hidden>No preview image was stored for this record.</p>
+      <dl class="kv" id="d-kv"></dl><h3 style="font-size:15px;margin:0 0 4px">Detected objects</h3><ul class="list" id="d-list"></ul>
+      <h3 style="font-size:15px;margin:14px 0 4px">Feedback</h3><ul class="list" id="d-fb"></ul>
+      <div class="row"><button type="button" class="btn" id="d-report">Report incorrect detection</button><button type="button" class="btn" id="d-delete">Delete record</button><button type="button" class="btn" id="d-close">Close</button></div></dialog>
+  </main>
+</body>
+</html>

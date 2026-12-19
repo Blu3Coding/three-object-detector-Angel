@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10392f"><link rel="icon" href="data:,">
+  <title>Detect · Photo detector</title><link rel="stylesheet" href="/style.css">
+  <script defer src="/vendor/ort.wasm.min.js"></script><script defer src="/detector.js"></script>
+  <script defer src="/common.js"></script><script defer src="/detect.js"></script>
+</head>
+<body>
+  <header id="top"></header>
+  <main>
+    <h1>Detect objects</h1>
+    <p class="intro">Choose a model, add photos or start the camera. Detection runs in this browser and each result is saved to your history.</p>
+    <div class="workbench">
+      <section class="tools" aria-label="Detector controls">
+        <label for="detector">Model</label><select id="detector" disabled></select>
+        <p class="small" id="model-classes"></p>
+        <label for="confidence" class="threshold">Confidence threshold <output id="threshold">25%</output></label>
+        <input type="range" id="confidence" min="5" max="95" step="5" value="25">
+        <div class="tabs" role="tablist"><button type="button" class="tab on" id="tab-photos">Photos</button><button type="button" class="tab" id="tab-camera">Camera</button></div>
+        <div id="pane-photos">
+          <label for="photo">Photos (up to 12)</label>
+          <input type="file" id="photo" accept="image/jpeg,image/png,image/webp" multiple>
+          <p class="small" id="file-name">JPG, PNG or WebP, up to 10 MB each.</p>
+          <p class="label">Try a sample</p><div id="samples" class="samples"></div>
+          <button id="detect" class="primary" disabled>Detect objects</button>
+        </div>
+        <div id="pane-camera" hidden>
+          <div class="row" style="margin-top:0"><button type="button" class="primary" id="cam-start">Start camera</button><button type="button" class="btn" id="cam-stop" disabled>Stop</button></div>
+          <div class="row"><button type="button" class="btn" id="cam-snap" disabled>Save snapshot</button></div>
+          <p class="small">Move an object in and out of view; boxes update on each processed frame.</p>
+        </div>
+        <p class="status" id="status" role="status" aria-live="polite">Loading detectors…</p>
+      </section>
+      <section class="viewer" aria-label="Results">
+        <div id="live" hidden>
+          <div class="preview"><canvas id="live-canvas" aria-label="Live camera with detection boxes"></canvas></div>
+          <div class="results"><div class="result-heading"><h2>Live view</h2><span id="live-info">Starting…</span></div></div>
+          <video id="cam-video" class="offscreen" playsinline muted></video>
+        </div>
+        <div id="results"><p class="empty">Add photos to begin.</p></div>
+      </section>
+    </div>
+    <p class="note" style="margin-top:14px">Inference time covers preprocessing, the model run and box filtering inside this browser. It excludes loading the model file and has no network time.</p>
+  </main>
+</body>
+</html>

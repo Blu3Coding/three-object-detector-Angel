@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10392f"><link rel="icon" href="data:,">
+  <title>Model performance · Photo detector</title><link rel="stylesheet" href="/style.css">
+  <script defer src="/common.js"></script><script defer src="/performance.js"></script>
+</head>
+<body>
+  <header id="top"></header>
+  <main>
+    <h1>Model performance</h1>
+    <p class="intro">Evaluation results for each trained checkpoint, measured on its held-out test set (Midterm item 18), and inference time measured on your saved runs.</p>
+    <div id="perf-warn"></div>
+    <div class="scroll"><table class="grid"><thead><tr><th>Model</th><th>Checkpoint</th><th>Test images</th><th>Precision</th><th>Recall</th><th>F1</th><th>mAP@0.50</th><th>mAP@0.50–0.95</th></tr></thead><tbody id="perf"></tbody></table></div>
+    <p class="note" id="perf-note"></p>
+    <h2 class="sec">Evaluation settings and confusion matrices</h2>
+    <div class="cards" id="eval"></div>
+    <h2 class="sec">Errors reported by users</h2>
+    <div class="scroll"><table class="grid"><thead><tr><th>Model</th><th>Wrong label</th><th>False detection</th><th>Missed object</th></tr></thead><tbody id="fbm"></tbody></table></div>
+    <p class="note">Counts of your own feedback reports (administrators see everyone's), grouped by the model of the record each report refers to.</p>
+    <h2 class="sec">Measured inference time</h2>
+    <div class="scroll"><table class="grid"><thead><tr><th>Model</th><th>Saved runs</th><th>Average (ms)</th><th>Fastest (ms)</th><th>Slowest (ms)</th></tr></thead><tbody id="ms"></tbody></table></div>
+    <p class="note">Timing starts just before the image is resized and converted to a tensor, and stops after boxes are decoded and filtered. It excludes downloading the model file and contains no network time, because detection runs in the browser.</p>
+  </main>
+</body>
+</html>

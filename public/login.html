@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10392f"><link rel="icon" href="data:,">
+  <title>Log in · Photo detector</title><link rel="stylesheet" href="/style.css">
+  <script defer src="/common.js"></script><script defer src="/login.js"></script>
+</head>
+<body>
+  <header><div class="mast"><span class="mark" aria-hidden="true">▣</span><span>Computer vision lab</span></div></header>
+  <main>
+    <div class="auth">
+      <h1 style="font-size:30px">Photo detector</h1>
+      <p class="intro" style="margin-bottom:16px">Log in to detect objects and keep your history.</p>
+      <div class="tabs"><button type="button" class="tab on" id="tab-login">Log in</button><button type="button" class="tab" id="tab-register">Register</button></div>
+      <form id="form" novalidate>
+        <div id="name-row" hidden><label for="name">Name</label><input class="in" id="name" autocomplete="name" maxlength="60"></div>
+        <label for="email">Email</label><input class="in" id="email" type="email" autocomplete="email" required>
+        <label for="password">Password <span class="small" id="pw-hint"></span></label><input class="in" id="password" type="password" autocomplete="current-password" required>
+        <button class="primary" id="submit" type="submit">Log in</button>
+        <p class="status" id="msg" role="alert"></p>
+      </form>
+    </div>
+  </main>
+</body>
+</html>
