@@ -1,10 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-<<<<<<< HEAD
-  "outputDirectory": "public"
-=======
   "outputDirectory": "public",
-  "rewrites": [{ "source": "/api/:path*", "destination": "/api/index?route=:path*" }]
->>>>>>> 3cae57e (Initial commit)
+  "rewrites": [{ "source": "/api/:route*", "destination": "/api/index" }]
 }
