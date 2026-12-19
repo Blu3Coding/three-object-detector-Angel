@@ -9,7 +9,7 @@
 :root{
   --bg:#000; --surface:#121214; --surface-2:#19191c; --line:#2d2d30; --line-soft:#232326;
   --text:#f3f3f0; --muted:#a7a7a2; --muted-2:#797974;
-  --accent:#ffb323; --accent-ink:#1a1300;
+  --accent:#23f0ff; --accent-ink:#1a1300;
   --ok:#35dca1; --bad:#ff8e79;
   font-family:"Segoe UI",Arial,sans-serif;color:var(--text);background:var(--bg);font-synthesis:none
 }
