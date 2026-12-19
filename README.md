@@ -1,6 +1,3 @@
-<<<<<<< HEAD
-# three-object-detector-Angel
-=======
 # Three-model object detection website
 
 Node.js website on Vercel. The three detectors (M1 rubiks, M2 wallet, M3 Coins; plus an optional combined fallback) run **in the browser**
@@ -77,4 +74,3 @@ slower only in total wall-clock time because the model downloads once; the repor
 
 ## Before you submit
 `models.json` holds the model information and evaluation metrics shown on the Models and Performance pages; update it if you retrain or re-evaluate.
->>>>>>> 3cae57e (Initial commit)

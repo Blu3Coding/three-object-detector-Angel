@@ -1,13 +1,7 @@
 {
   "name": "three-object-detector",
-<<<<<<< HEAD
-  "version": "1.0.0",
-  "private": true,
-  "scripts": { "start": "node local.cjs" },
-=======
   "version": "2.0.0",
   "private": true,
   "scripts": { "start": "node local.cjs", "test": "node --test tests/api.test.cjs" },
->>>>>>> 3cae57e (Initial commit)
   "engines": { "node": "24.x" }
 }
