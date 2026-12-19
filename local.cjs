@@ -1,7 +1,16 @@
+<<<<<<< HEAD
 const http = require("node:http");
 const fs = require("node:fs");
 const path = require("node:path");
 const models = require("./api/models.js");
+=======
+// Local development server: static files from /public and the same /api handler Vercel runs.
+const http = require("node:http");
+const fs = require("node:fs");
+const path = require("node:path");
+try { process.loadEnvFile(path.join(__dirname, ".env")); } catch {}
+const api = require("./api/index.js");
+>>>>>>> 3cae57e (Initial commit)
 
 const publicDir = path.join(__dirname, "public");
 const types = {
@@ -18,7 +27,11 @@ const server = http.createServer((req, res) => {
     res.writeHead(400).end();
     return;
   }
+<<<<<<< HEAD
   if (url === "/api/models") return models(req, res);
+=======
+  if (url.startsWith("/api/") || url === "/api") return api(req, res);
+>>>>>>> 3cae57e (Initial commit)
   if (req.method !== "GET" && req.method !== "HEAD") return res.writeHead(405).end();
   const file = path.resolve(publicDir, "." + (url === "/" ? "/index.html" : url));
   if (!file.startsWith(publicDir + path.sep)) return res.writeHead(404).end();

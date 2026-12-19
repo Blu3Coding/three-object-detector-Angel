@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10392f"><link rel="icon" href="data:,">
+  <title>Detection analytics · Photo detector</title><link rel="stylesheet" href="/style.css">
+  <script defer src="/common.js"></script><script defer src="/analytics.js"></script>
+</head>
+<body>
+  <header id="top"></header>
+  <main>
+    <h1>Detection analytics</h1>
+    <p class="intro">Charts and totals calculated from your saved runs. Each table lists the record IDs behind every value.</p>
+    <div class="filters">
+      <div><label for="a-model">Model</label><select class="in" id="a-model"><option value="">All models</option></select></div>
+      <div><label for="a-class">Class</label><select class="in" id="a-class"><option value="">All classes</option></select></div>
+      <div><label for="a-from">From</label><input class="in" id="a-from" type="date"></div>
+      <div><label for="a-to">To</label><input class="in" id="a-to" type="date"></div>
+    </div>
+    <section class="stats" id="a-stats"></section>
+    <div class="panel" style="margin-top:16px"><h2>Objects per class</h2><div id="c-class"></div></div>
+    <div class="panel"><h2 id="t-day">Objects per day</h2><div id="c-day"></div><div class="scroll"><table class="grid"><thead><tr><th>Day</th><th>Runs</th><th>Objects</th><th>Record IDs</th></tr></thead><tbody id="r-day"></tbody></table></div></div>
+    <div class="panel"><h2>Average inference time per model</h2><div id="c-ms"></div></div>
+  </main>
+</body>
+</html>

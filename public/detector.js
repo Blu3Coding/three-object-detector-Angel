@@ -2,8 +2,13 @@
 
 const Detector = (() => {
   function prepare(photo, size) {
+<<<<<<< HEAD
     const w = photo.naturalWidth;
     const h = photo.naturalHeight;
+=======
+    const w = photo.naturalWidth || photo.videoWidth || photo.width; // image, video or canvas
+    const h = photo.naturalHeight || photo.videoHeight || photo.height;
+>>>>>>> 3cae57e (Initial commit)
     const scale = Math.min(size / w, size / h);
     const dw = Math.max(1, Math.round(w * scale));
     const dh = Math.max(1, Math.round(h * scale));
@@ -68,6 +73,7 @@ const Detector = (() => {
     return kept;
   }
 
+<<<<<<< HEAD
   async function run(photo, model, confidence) {
     const session = await ort.InferenceSession.create(model.file, {executionProviders:["wasm"]});
     let frame, result;
@@ -79,6 +85,32 @@ const Detector = (() => {
       frame?.tensor.dispose();
       if (result) Object.values(result).forEach(tensor => tensor.dispose());
       await session.release();
+=======
+  // One cached session per model: loading a 10 MB model once, not on every frame.
+  const sessions = new Map();
+  function getSession(model) {
+    if (!sessions.has(model.id)) {
+      sessions.set(model.id, ort.InferenceSession.create(model.file, {executionProviders: ["wasm"]})
+        .catch(e => { sessions.delete(model.id); throw new Error('Model "' + model.title + '" could not be loaded. ' + e.message); }));
+    }
+    return sessions.get(model.id);
+  }
+
+  // Returns {boxes, ms}. ms starts before preprocessing and stops after non-max suppression:
+  // it excludes model loading and has no network time (inference runs in this browser).
+  async function run(photo, model, confidence) {
+    const session = await getSession(model);
+    const started = performance.now();
+    const frame = prepare(photo, model.size);
+    let result;
+    try {
+      result = await session.run({[session.inputNames[0]]: frame.tensor});
+      const boxes = decode(result[session.outputNames[0]], model, frame, confidence);
+      return {boxes, ms: performance.now() - started};
+    } finally {
+      frame.tensor.dispose();
+      if (result) Object.values(result).forEach(tensor => tensor.dispose());
+>>>>>>> 3cae57e (Initial commit)
     }
   }
   return {run};

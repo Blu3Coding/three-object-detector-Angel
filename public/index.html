@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#10392f"><link rel="icon" href="data:,">
+<<<<<<< HEAD
   <title>Photo detector</title><link rel="stylesheet" href="/style.css">
   <script defer src="/vendor/ort.wasm.min.js"></script>
   <script defer src="/detector.js"></script><script defer src="/app.js"></script>
@@ -31,6 +32,21 @@
       </section>
     </div>
     <footer>Photos are processed in this browser.<a href="/credits.html">Photo and software credits</a></footer>
+=======
+  <title>Dashboard · Photo detector</title><link rel="stylesheet" href="/style.css">
+  <script defer src="/common.js"></script><script defer src="/dashboard.js"></script>
+</head>
+<body>
+  <header id="top"></header>
+  <main>
+    <h1>Dashboard</h1>
+    <p class="intro" id="hello">Loading…</p>
+    <section class="stats" id="stats" aria-label="Detection statistics"></section>
+    <h2 class="sec">Detection models</h2>
+    <div class="cards" id="model-cards"></div>
+    <h2 class="sec">Recent detections</h2>
+    <div id="recent"></div>
+>>>>>>> 3cae57e (Initial commit)
   </main>
 </body>
 </html>
